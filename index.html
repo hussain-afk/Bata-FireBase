@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bata | Elite Beast Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bata-red: #ff0000;
+            --beast-dark: #0f1012;
+            --toast-bg: rgba(15, 16, 18, 0.9);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--beast-dark);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(255, 0, 0, 0.15) 0, transparent 40%),
+                radial-gradient(at 100% 100%, rgba(255, 0, 0, 0.1) 0, transparent 40%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* --- BEAST UI ELEMENTS --- */
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--bata-red);
+            filter: blur(80px);
+            opacity: 0.1;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(-10%, -10%);
+            }
+
+            to {
+                transform: translate(20%, 20%);
+            }
+        }
+
+        .beast-card {
+            background: rgba(20, 20, 22, 0.8);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .bg-bata-beast {
+            background: radial-gradient(circle at 0% 0%, #ff0000 0%, #800000 40%, transparent 100%);
+        }
+
+        .beast-input {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            transition: all 0.3s ease;
+        }
+
+        .beast-input:focus {
+            border-color: var(--bata-red) !important;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.25);
+            outline: none;
+        }
+
+        .btn-beast {
+            background: var(--bata-red);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 800;
+        }
+
+        .btn-beast:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* --- ENHANCED BEAST TOAST CSS --- */
+        #toast-container {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .beast-toast {
+            pointer-events: auto;
+            min-width: 320px;
+            background: var(--toast-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 18px 24px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 0, 0, 0.05);
+            animation: beastEntrance 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        .beast-toast.error {
+            border-bottom: 3px solid #ff3333;
+            text-shadow: 0 0 8px rgba(255, 51, 51, 0.3);
+        }
+
+        .beast-toast.success {
+            border-bottom: 3px solid #00ff88;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+        }
+
+        .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--bata-red), transparent);
+            width: 100%;
+            transform-origin: left;
+            animation: toastProgress 3s linear forwards;
+        }
+
+        @keyframes beastEntrance {
+            0% {
+                transform: translateX(100%) scale(0.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes toastProgress {
+            from {
+                transform: scaleX(1);
+            }
+
+            to {
+                transform: scaleX(0);
+            }
+        }
+
+        .hidden-form {
+            display: none;
+        }
+
+        .form-animate {
+            animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob"></div>
+
+    <div class="beast-card w-full max-w-[420px] rounded-[40px] overflow-hidden flex flex-col relative mx-4">
+        <div class="bg-bata-beast p-10 text-center">
+            <h1 class="text-white text-5xl font-extrabold italic tracking-tighter uppercase mb-1">Bata</h1>
+            <p class="text-red-400 text-[10px] uppercase tracking-[0.4em] font-black">Elite Member Portal</p>
+
+            <div class="mt-8 bg-black/40 border border-red-500/20 rounded-full p-1 flex relative h-12 items-center">
+                <div id="toggle-pill"
+                    class="absolute left-1 w-[calc(50%-4px)] h-[calc(100%-8px)] bg-red-600 rounded-full transition-all duration-500 shadow-[0_0_20px_rgba(255,0,0,0.6)]">
+                </div>
+                <button id="toLogin"
+                    class="relative z-10 w-1/2 text-[11px] font-black text-white outline-none">LOGIN</button>
+                <button id="toSignup"
+                    class="relative z-10 w-1/2 text-[11px] font-black text-red-100/50 outline-none">SIGN UP</button>
+            </div>
+        </div>
+
+        <div class="p-8 pt-6">
+            <form id="loginForm" class="space-y-5 form-animate">
+                <input type="email" id="loginEmail" placeholder="Access ID (Email)" required
+                    class="beast-input w-full px-6 py-4 rounded-2xl text-sm">
+                <input type="password" id="loginPassword" placeholder="Secure Key" required
+                    class="beast-input w-full px-6 py-4 rounded-2xl text-sm">
+
+                <button type="submit"
+                    class="btn-beast w-full text-white py-5 rounded-2xl uppercase tracking-widest text-xs">Establish
+                    Connection</button>
+
+                <div class="flex flex-col gap-2 text-center pt-2">
+                    <button type="button" id="magicLinkBtn"
+                        class="text-[10px] font-bold text-blue-400 hover:text-blue-300 uppercase tracking-widest transition-all">
+                        Login with Magic Link
+                    </button>
+                    <button type="button" id="resendVerificationBtn"
+                        class="text-[10px] font-bold text-red-500/60 hover:text-red-500 uppercase tracking-widest transition-all">
+                        Resend Verification Link?
+                    </button>
+                </div>
+            </form>
+
+            <form id="signupForm" class="space-y-5 hidden-form">
+                <input type="email" id="signupEmail" placeholder="New Email ID" required
+                    class="beast-input w-full px-6 py-4 rounded-2xl text-sm">
+                <input type="password" id="signupPassword" placeholder="Define Password" required
+                    class="beast-input w-full px-6 py-4 rounded-2xl text-sm">
+
+                <button type="button" id="googleBtn"
+                    class="w-full flex items-center justify-center gap-3 bg-white/5 border border-white/10 text-white font-bold py-4 rounded-2xl text-xs hover:bg-white/10 transition-all">
+                    <svg width="18" height="18" viewBox="0 0 18 18">
+                        <path
+                            d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"
+                            fill="#4285F4" />
+                        <path
+                            d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
+                            fill="#34A853" />
+                        <path
+                            d="M3.964 10.712c-.18-.54-.282-1.117-.282-1.712s.102-1.172.282-1.712V4.956H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.044l3.007-2.332z"
+                            fill="#FBBC05" />
+                        <path
+                            d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.443 2.017.957 4.956l3.007 2.332c.708-2.127 2.692-3.708 5.036-3.708z"
+                            fill="#EA4335" />
+                    </svg>
+                    Continue with Google
+                </button>
+
+                <button type="submit"
+                    class="btn-beast w-full text-white py-5 rounded-2xl uppercase tracking-widest text-xs">Initialize
+                    Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const toSignupBtn = document.getElementById('toSignup');
+            const toLoginBtn = document.getElementById('toLogin');
+            const pill = document.getElementById('toggle-pill');
+
+            function switchView(view) {
+                if (view === 'signup') {
+                    pill.style.transform = 'translateX(100%)';
+                    toSignupBtn.classList.replace('text-red-100/50', 'text-white');
+                    toLoginBtn.classList.replace('text-white', 'text-red-100/50');
+                    loginForm.style.display = 'none';
+                    signupForm.style.display = 'block';
+                    signupForm.classList.add('form-animate');
+                } else {
+                    pill.style.transform = 'translateX(0%)';
+                    toLoginBtn.classList.replace('text-red-100/50', 'text-white');
+                    toSignupBtn.classList.replace('text-white', 'text-red-100/50');
+                    signupForm.style.display = 'none';
+                    loginForm.style.display = 'block';
+                    loginForm.classList.add('form-animate');
+                }
+            }
+            toSignupBtn.onclick = () => switchView('signup');
+            toLoginBtn.onclick = () => switchView('login');
+        });
+    </script>
+    <script type="module" src="auth.js"></script>
+</body>
+
+</html>

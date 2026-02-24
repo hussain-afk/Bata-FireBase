@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" style="overflow-x: hidden;">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bata | Beast Mode Elite v2.0</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        :root {
+            --beast-red: #ff0000;
+            --beast-black: #080808;
+        }
+
+        /* STOPS OVERFLOW COLD */
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            position: relative;
+            background-color: var(--beast-black);
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        header {
+            padding-top: 10px;
+            height: 100px;
+        }
+
+        .font-sync {
+            font-family: 'Syncopate', sans-serif;
+        }
+
+        /* Kinetic Typography Effect - Fixed for Overflow */
+        .kinetic-text {
+            position: absolute;
+            font-size: 20vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            white-space: nowrap;
+            z-index: 0;
+            user-select: none;
+            pointer-events: none;
+            text-transform: uppercase;
+            will-change: transform;
+        }
+
+        /* Ultimate Beast Button */
+        .beast-btn {
+            position: relative;
+            background: var(--beast-red);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.4);
+        }
+
+        .beast-btn:hover {
+            box-shadow: 0 0 30px 10px rgba(255, 0, 0, 0.3);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .beast-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid white;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .beast-btn:hover::before {
+            inset: -5px;
+            opacity: 1;
+        }
+
+        /* Glassmorphism Product Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--beast-red);
+        }
+
+        .img-glow {
+            filter: drop-shadow(0 0 0px rgba(255, 0, 0, 0));
+            transition: all 0.5s ease;
+        }
+
+        .glass-card:hover .img-glow {
+            filter: drop-shadow(0 10px 20px rgba(255, 0, 0, 0.4));
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        ::selection {
+            background: var(--beast-red);
+            color: white;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .kinetic-text {
+                font-size: 40vw;
+            }
+
+            h1 {
+                font-size: 14vw !important;
+            }
+        }
+
+        /* Beast Toast Notification */
+        #beast-toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .beast-toast {
+            background: #000;
+            color: #fff;
+            border-left: 4px solid var(--beast-red);
+            padding: 15px 25px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            animation: toastIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .beast-toast .scan-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: var(--beast-red);
+            width: 100%;
+            animation: toastProgress 3s linear forwards;
+        }
+
+        @keyframes toastIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes toastProgress {
+            from {
+                width: 100%;
+            }
+
+            to {
+                width: 0%;
+            }
+        }
+
+        /* BEAST NAVIGATION OVERRIDE */
+        /* SCANLINE ANIMATION */
+        @keyframes scanline {
+            0% {
+                top: -10%;
+            }
+
+            100% {
+                top: 110%;
+            }
+        }
+
+        .animate-scanline {
+            position: absolute;
+            animation: scanline 8s linear infinite;
+        }
+
+        /* GLITCH LINK EFFECT */
+        .beast-glitch-link {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 8vw;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            position: relative;
+            transition: 0.2s;
+            letter-spacing: -0.02em;
+        }
+
+        @media (min-width: 1024px) {
+            .beast-glitch-link {
+                font-size: 5vw;
+            }
+        }
+
+        .beast-glitch-link:hover {
+            color: #ff0000;
+            transform: italic;
+        }
+
+        .beast-glitch-link::before,
+        .beast-glitch-link::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+        .beast-glitch-link:hover::before {
+            opacity: 0.8;
+            color: #0ff;
+            z-index: -1;
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+        }
+
+        .beast-glitch-link:hover::after {
+            opacity: 0.8;
+            color: #f0f;
+            z-index: -2;
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) reverse both infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-3px, 3px);
+            }
+
+            40% {
+                transform: translate(-3px, -3px);
+            }
+
+            60% {
+                transform: translate(3px, 3px);
+            }
+
+            80% {
+                transform: translate(3px, -3px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        /* MINI BEAST BUTTON */
+        .beast-btn-mini {
+            position: relative;
+            padding: 12px 30px;
+            font-size: 10px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: transparent;
+            border: 1px solid rgba(255, 0, 0, 0.5);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .beast-btn-mini:hover {
+            background: #ff0000;
+            border-color: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="fixed inset-0 overflow-hidden pointer-events-none" style="z-index: 0;">
+        <div class="kinetic-text top-20 -left-20">BATA</div>
+        <div class="kinetic-text bottom-40 -right-40">ELITE</div>
+    </div>
+
+    <div class="bg-white text-black py-1 overflow-hidden relative z-[110]">
+        <div
+            class="flex whitespace-nowrap animate-[marquee_20s_linear_infinite] font-black text-[9px] uppercase tracking-[0.5em]">
+            <span class="mx-4">Military Grade Comfort</span> <span class="mx-4">●</span>
+            <span class="mx-4 text-red-600">Free Express Shipping</span> <span class="mx-4">●</span>
+            <span class="mx-4">Join the Elite Club</span> <span class="mx-4">●</span>
+            <span class="mx-4">Military Grade Comfort</span> <span class="mx-4">●</span>
+            <span class="mx-4">Military Grade Comfort</span> <span class="mx-4">●</span>
+            <span class="mx-4 text-red-600">Free Express Shipping</span> <span class="mx-4">●</span>
+        </div>
+    </div>
+
+    <header class="fixed w-full top-0 z-[100] border-b border-white/10 bg-black/80 backdrop-blur-lg">
+        <div class="max-w-[1600px] mx-auto px-6 h-20 md:h-24 flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <img src="./images/bata website.svg" alt="Bata Logo"
+                    class="w-20 md:w-24 brightness-0 invert hover:scale-110 transition">
+                <nav
+                    class="hidden xl:flex items-center gap-8 font-black text-[10px] tracking-widest uppercase text-gray-400">
+                    <a href="#" class="hover:text-white transition">Performance</a>
+                    <a href="#" class="hover:text-white transition">Luxe Drop</a>
+                    <a href="#" class="hover:text-white transition text-red-500">Sales Archive</a>
+                </nav>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="#" id="login"
+                    class="hidden md:flex items-center gap-2 text-[10px] font-black tracking-widest uppercase group">
+                    <span class="text-gray-500 group-hover:text-red-500 transition">Logout</span>
+                    <div
+                        class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-red-600 transition">
+                        <i class="fa-solid fa-power-off text-[10px] text-white"></i>
+                    </div>
+                </a>
+                <a href="./files/cart.html" class="relative">
+                    <button id="cartBtn"
+                        class="bg-white text-black px-6 py-3 rounded-full font-black text-[10px] tracking-widest flex items-center gap-3 hover:bg-red-600 hover:text-white transition-all">
+                        <i class="fa-solid fa-cart-shopping"></i> <span id="cartCount">0</span>
+                    </button>
+                </a>
+                <button id="menuBtn" class="xl:hidden text-2xl text-white"><i
+                        class="fa-solid fa-bars-staggered"></i></button>
+                <div class="flex flex-col items-end hidden md:flex">
+                    <span class="text-[7px] text-red-600 font-bold tracking-[0.2em] uppercase">Elite Member</span>
+                </div>
+
+                <div class="w-10 h-10 rounded-full border-2 border-red-600 p-0.5 bg-black overflow-hidden group">
+                    <img id="userProfilePic" src="https://ui-avatars.com/api/?name=User&background=0D0D0D&color=fff"
+                        alt="Profile"
+                        class="w-full h-full rounded-full object-cover transition-transform group-hover:scale-110"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Elite&background=ff0000&color=fff'">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="navLinks"
+        class="fixed inset-0 bg-black z-[200] translate-x-full transition-all duration-700 flex flex-col justify-center items-center overflow-hidden">
+
+        <div class="absolute inset-0 opacity-20 pointer-events-none"
+            style="background-image: radial-gradient(#ff0000 0.5px, transparent 0.5px); background-size: 30px 30px;">
+        </div>
+
+        <div
+            class="absolute inset-0 w-full h-[2px] bg-red-600/20 shadow-[0_0_20px_rgba(255,0,0,0.5)] pointer-events-none animate-scanline">
+        </div>
+
+        <div class="absolute top-10 left-10 w-20 h-20 border-t-2 border-l-2 border-red-600/30"></div>
+        <div class="absolute bottom-10 right-10 w-20 h-20 border-b-2 border-r-2 border-red-600/30"></div>
+
+        <div class="absolute top-0 w-full p-6 md:p-12 flex justify-between items-center z-[210]">
+            <div class="flex items-center gap-4">
+                <div class="w-1 h-12 bg-red-600 animate-pulse"></div>
+                <div>
+                    <p class="text-[10px] font-black tracking-[0.5em] text-white">BATA_ELITE</p>
+                    <p class="text-[8px] font-mono text-zinc-500">VERSION_2.0.26</p>
+                </div>
+            </div>
+            <button id="closeMenu" class="group relative w-12 h-12 md:w-16 md:h-16 flex items-center justify-center">
+                <span
+                    class="absolute text-4xl md:text-6xl font-thin text-white group-hover:text-red-600 transition-all group-hover:rotate-90 duration-500">&times;</span>
+            </button>
+        </div>
+
+        <div class="relative z-[210] flex flex-col gap-6 text-center">
+            <a href="#" class="beast-glitch-link" data-text="PERFORMANCE">PERFORMANCE</a>
+            <a href="#" class="beast-glitch-link" data-text="ARCHIVE">ARCHIVE</a>
+            <a href="#" class="beast-glitch-link text-red-600" data-text="SALE_EVENT">SALE_EVENT</a>
+            <a href="./files/cart.html" class="beast-glitch-link" data-text="THE_VAULT">THE_VAULT</a>
+        </div>
+
+        <div
+            class="absolute bottom-10 w-full px-10 flex flex-col md:flex-row justify-between items-center gap-6 z-[210]">
+            <div id="userEmailDisplay"
+                class="font-mono text-[9px] text-zinc-500 tracking-widest bg-white/5 px-4 py-2 rounded-sm border border-white/10">
+                SECURE_CONNECTION_ESTABLISHED...
+            </div>
+
+            <a href="#" id="loginMobile" class="beast-btn-mini group">
+                <span class="relative z-10 flex items-center gap-3">
+                    <i class="fa-solid fa-power-off text-red-600 group-hover:text-white transition-colors"></i>
+                    LOGOUT
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <main style="margin-top: 20px;">
+        <section class="relative min-h-[80vh] md:min-h-screen flex items-center justify-center py-20">
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="space-y-8 text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center gap-3 px-4 py-2 border border-red-600/30 rounded-full bg-red-600/5">
+                        <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-red-500">Live: Season Drop
+                            2026</span>
+                    </div>
+                    <h1 class="font-sync text-6xl md:text-8xl xl:text-9xl font-bold leading-none tracking-tighter">
+                        BEAST <br> <span class="text-red-600">MODE</span><br>
+                        <span class="text-transparent" style="-webkit-text-stroke: 1px white;">ELITE</span>
+                    </h1>
+                    <p class="text-gray-400 max-w-md mx-auto lg:mx-0 font-medium leading-relaxed">
+                        Unrivaled performance meets brutalist aesthetics. The 2026 Luxe series is engineered for those
+                        who never stop.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
+                        <button class="beast-btn px-10 py-5 font-black text-[11px] tracking-widest uppercase">Explore
+                            Men</button>
+                        <button
+                            class="px-10 py-5 border border-white/20 hover:border-white transition-all font-black text-[11px] tracking-widest uppercase">Women
+                            Drop</button>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div
+                        class="absolute inset-0 bg-red-600/20 blur-[120px] rounded-full group-hover:bg-red-600/40 transition">
+                    </div>
+                    <img src="./images/heroimg.png"
+                        class="relative z-10 w-full animate-[float_6s_ease-in-out_infinite] hover:scale-110 transition-transform duration-700"
+                        alt="Hero Shoe">
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-6 relative bg-[#0a0a0a]">
+            <div class="max-w-[1600px] mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-baseline mb-20 gap-6">
+                    <h2 class="font-sync text-4xl md:text-6xl font-black italic">THE <span
+                            class="text-red-600">ENGINE</span></h2>
+                    <div class="h-px flex-grow bg-white/10 mx-10 hidden md:block"></div>
+                    <div class="flex gap-4">
+                        <button
+                            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition"><i
+                                class="fa-solid fa-arrow-left"></i></button>
+                        <button
+                            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition"><i
+                                class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <script>
+                        class BeastProduct {
+                            constructor(name, price, image, category) {
+                                this.name = name;
+                                this.price = price;
+                                this.image = image;
+                                this.category = category;
+                                this.sku = `SKU-${Math.floor(Math.random() * 10000)}`; // Increased range for uniqueness
+                            }
+
+                            generateHTML() {
+                                return `
+                                    <div class="group relative bg-white/[0.03] border border-white/[0.08] rounded-[2rem] overflow-hidden transition-all duration-500 hover:bg-white/[0.07]                                hover:border-red-600/40">
+                                        <div class="relative w-full aspect-square bg-black/20 flex items-center justify-center overflow-hidden">
+                                            <img src="${this.image}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="${this.name}">
+                                            <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center                                items-center gap-2">
+                                                <span class="bg-red-600 text-white text-[9px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest translate-y-4 group-hover:translate-y-0                                transition-transform duration-300">
+                                                    ${this.category}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="p-6">
+                                            <div class="flex justify-between items-center">
+                                                <div class="flex-grow">
+                                                    <h3 class="text-xl font-bold text-white tracking-tight leading-tight">${this.name}</h3>
+                                                    <p class="text-lg font-black text-red-600 italic mt-1">
+                                                        RS. ${this.price.toLocaleString()}
+                                                    </p>
+                                                </div>
+                                                <button onclick="addToCart('${this.name.replace(/'/g, "\\'")}', ${this.price}, '${this.image}')" 
+                                                        class="w-12 h-12 bg-white rounded-xl flex items-center justify-center transition-all duration-300 hover:bg-red-600 group/btn shadow-lg                                active:scale-90">
+                                                    <i class="fa-solid fa-plus text-black group-hover:text-white transition-colors"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>`;
+                            }
+                        }
+
+                        // Add as many as you want here. Just ensure a comma (,) follows every 'new BeastProduct(...)'
+                        const productCatalog = [
+                            new BeastProduct('ULTRA-FLEX PRO', 3499, 'https://tse4.mm.bing.net/th/id/OIP.qlyWiTDj8mYaIwA7cxjRqQHaJR?w=500&h=626&rs=1&pid=ImgDetMain', "Sneaker-Fest 26'"),
+                            new BeastProduct('PROPET LACE UP', 4200, 'https://qvc.scene7.com/is/image/QVC/a/28/a633028.001', "Elite Series"),
+                            new BeastProduct('APEX PREDATOR', 5100, 'https://tse4.mm.bing.net/th/id/OIP.xRb6sWEQJYYxby_K_spyFAHaHa?rs=1&pid=ImgDetMain', "Vault Exclusive"),
+                            new BeastProduct('CORE BREAKER', 2899, 'https://tse4.mm.bing.net/th/id/OIP.xRb6sWEQJYYxby_K_spyFAHaHa?rs=1&pid=ImgDetMain', "Training Gear"),
+                            new BeastProduct('STEALTH RUNNER', 899, 'https://tse4.mm.bing.net/th/id/OIP.xRb6sWEQJYYxby_K_spyFAHaHa?rs=1&pid=ImgDetMain', "Training Gear"),
+                            new BeastProduct('PHANTOM SOLE', 2899, 'https://tse4.mm.bing.net/th/id/OIP.xRb6sWEQJYYxby_K_spyFAHaHa?rs=1&pid=ImgDetMain', "Training Gear"),
+                            new BeastProduct('NOVA STRIKE', 2899, 'https://tse4.mm.bing.net/th/id/OIP.xRb6sWEQJYYxby_K_spyFAHaHa?rs=1&pid=ImgDetMain', "Training Gear"),
+                            new BeastProduct('JOGGING ELITE', 2899, 'https://tse4.mm.bing.net/th/id/OIP.xRb6sWEQJYYxby_K_spyFAHaHa?rs=1&pid=ImgDetMain', "Training Gear"),
+                            new BeastProduct('CHAPPAL', 2899, 'https://ezzewak.com/cdn/shop/files/Men_sSheilditSlides-slippersChappal_3.webp?v=1725787538&width=1445', "Men\'s Collection"),
+                            new BeastProduct('CHAPPAL', 2899, 'https://ezzewak.com/cdn/shop/files/Men_sSheilditSlides-slippersChappal_3.webp?v=1725787538&width=1445', "Men\'s Collection"),
+                            new BeastProduct('CHAPPAL', 2899, 'https://ezzewak.com/cdn/shop/files/Men_sSheilditSlides-slippersChappal_3.webp?v=1725787538&width=1445', "Men\'s Collection"),
+                            new BeastProduct('CHAPPAL', 2899, 'https://ezzewak.com/cdn/shop/files/Men_sSheilditSlides-slippersChappal_3.webp?v=1725787538&width=1445', "Men\'s Collection")
+                        ];
+
+                        // This loop handles "unlimited" rendering automatically
+                        productCatalog.forEach(product => {
+                            document.write(product.generateHTML());
+                        });
+                    </script>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white text-black pt-32 pb-12 px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-20 mb-32">
+                <div class="col-span-1 lg:col-span-2 space-y-8">
+                    <img src="./images/bata website.svg" class="w-32" alt="">
+                    <h4 class="font-sync text-3xl md:text-4xl font-black max-w-md">READY TO ENTER THE VAULT?</h4>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" placeholder="ENTER EMAIL"
+                            class="bg-black/5 border-b-2 border-black p-4 flex-grow font-black text-xs tracking-widest outline-none">
+                        <button
+                            class="bg-black text-white px-8 py-4 font-black text-xs uppercase hover:bg-red-600 transition">Join</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-10">
+                    <div class="space-y-6">
+                        <h5 class="font-black text-[10px] tracking-[0.3em] uppercase opacity-50">Support</h5>
+                        <ul class="text-sm font-black space-y-4">
+                            <li><a href="#" class="hover:underline">TRACKING</a></li>
+                            <li><a href="#" class="hover:underline">RETURNS</a></li>
+                            <li><a href="#" class="hover:underline">STORES</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-6">
+                        <h5 class="font-black text-[10px] tracking-[0.3em] uppercase opacity-50">Social</h5>
+                        <ul class="text-sm font-black space-y-4">
+                            <li><a href="#" class="hover:underline text-red-600">INSTAGRAM</a></li>
+                            <li><a href="#" class="hover:underline">TIKTOK</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center border-t border-black/10 pt-10 gap-4">
+                <p class="text-[9px] font-black tracking-widest">© 2026 BATA INTERNATIONAL • ALL RIGHTS RESERVED</p>
+                <div class="flex gap-8 text-[9px] font-black tracking-widest uppercase">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-10 right-10 z-[150]">
+        <button
+            class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all animate-bounce">
+            <i class="fa-solid fa-bolt-lightning text-xl text-white"></i>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. ELEMENT SELECTIONS ---
+            const menuBtn = document.getElementById("menuBtn");
+            const closeMenu = document.getElementById("closeMenu");
+            const navLinks = document.getElementById("navLinks");
+            const logoutBtn = document.getElementById("loginMobile");
+            const cartCount = document.getElementById("cartCount");
+
+            // --- 2. MOBILE NAVIGATION ---
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener('click', () => {
+                    navLinks.classList.remove("translate-x-full");
+                });
+            }
+
+            if (closeMenu && navLinks) {
+                closeMenu.addEventListener('click', () => {
+                    navLinks.classList.add("translate-x-full");
+                });
+            }
+
+            // --- 3. AUTHENTICATION (LOGOUT) ---
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+
+                    // Clear session data
+                    localStorage.removeItem('userToken');
+                    localStorage.removeItem('userData');
+
+                    showBeastToast("Logged out successfully! Redirecting...");
+
+                    // Redirect after delay
+                    setTimeout(() => {
+                        window.location.replace('../index.html');
+                    }, 2000);
+                });
+            }
+
+            // --- 4. PARALLAX EFFECTS ---
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const kineticTexts = document.querySelectorAll('.kinetic-text');
+
+                kineticTexts.forEach((el, i) => {
+                    const speed = (i + 1) * 0.2;
+                    el.style.transform = `translateX(${scrolled * speed}px)`;
+                });
+            });
+
+            // Initial cart count sync
+            updateCartCount();
+        });
+
+        /**
+         * Updates the UI cart counter from LocalStorage
+         */
+        function updateCartCount() {
+            const cartCountEl = document.getElementById("cartCount");
+            if (cartCountEl) {
+                const cart = JSON.parse(localStorage.getItem('bata_cart')) || [];
+                cartCountEl.textContent = cart.length;
+            }
+        }
+
+        /**
+         * BEAST TOAST SYSTEM
+         * Global function to trigger custom notifications
+         */
+        window.showBeastToast = (message) => {
+            let container = document.getElementById('beast-toast-container');
+
+            // Create container if it doesn't exist
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'beast-toast-container';
+                document.body.appendChild(container);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'beast-toast';
+            toast.innerHTML = `
+        <i class="fa-solid fa-bolt-lightning text-red-600"></i>
+        <span>${message}</span>
+        <div class="scan-line"></div>
+    `;
+
+            container.appendChild(toast);
+
+            // Removal Logic
+            setTimeout(() => {
+                toast.style.animation = 'toastIn 0.5s reverse forwards';
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        };
+
+        /**
+         * CART ACTIONS
+         * Adds an item to the global cart
+         */
+        window.addToCart = (name, price, image) => {
+            const cart = JSON.parse(localStorage.getItem('bata_cart')) || [];
+
+            const product = {
+                id: Date.now(),
+                name,
+                price,
+                image,
+                quantity: 1
+            };
+
+            cart.push(product);
+            localStorage.setItem('bata_cart', JSON.stringify(cart));
+
+            updateCartCount();
+            showBeastToast(`${name.toUpperCase()} SECURED IN VAULT`);
+        };
+    </script>
+    <script type="module" src="./files/app.js"></script>
+</body>
+
+</html>
